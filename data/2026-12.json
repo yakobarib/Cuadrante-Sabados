@@ -5,7 +5,9 @@
       "fecha": "2026-12-05",
       "grupo": 2,
       "festivo": false,
-      "ausentes": [],
+      "ausentes": [
+        "Iván"
+      ],
       "sustituciones": []
     },
     {
