@@ -5,9 +5,7 @@
       "fecha": "2027-01-02",
       "grupo": 2,
       "festivo": false,
-      "ausentes": [
-        "Pep Ribas"
-      ],
+      "ausentes": [],
       "sustituciones": []
     },
     {
@@ -34,7 +32,8 @@
       "grupo": 1,
       "festivo": false,
       "ausentes": [
-        "Toni Prats"
+        "Toni Prats",
+        "Adrián"
       ],
       "sustituciones": []
     },

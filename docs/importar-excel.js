@@ -37,6 +37,22 @@ function estadoCelda(celda) {
   return { tipo: "trabaja", solicitado: false };
 }
 
+// "ENERO 2027" -> { mes: 1, anio: 2027 }
+function mesDeTitulo(texto) {
+  const t = String(texto ?? "").trim().split(/\s+/);
+  if (t.length !== 2 || !MESES.includes(t[0].toUpperCase()) || !/^\d{4}$/.test(t[1])) return null;
+  return { mes: MESES.indexOf(t[0].toUpperCase()) + 1, anio: Number(t[1]) };
+}
+
+// Primer mes del informe, según su cabecera: "Informe calendario de DICIEMBRE de 2026 a ENERO de 2027".
+function mesInicioInforme(ws) {
+  for (let r = 1; r <= 6; r++) {
+    const m = String(valorCelda(ws.getCell(r, 1)) ?? "").match(/\bde\s+([A-ZÁÉÍÓÚÑ]+)\s+de\s+(\d{4})\s+a\s/i);
+    if (m && MESES.includes(m[1].toUpperCase())) return { mes: MESES.indexOf(m[1].toUpperCase()) + 1, anio: Number(m[2]) };
+  }
+  return null;
+}
+
 function isoLocal(anio, mes, dia) {
   return `${anio}-${String(mes).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
 }
@@ -53,19 +69,30 @@ export async function leerInforme(ExcelJS, buffer, nombresExcel) {
   if (!ws) throw formatoDesconocido;
 
   const cabeceras = [];
-  for (let r = 8; r <= ws.rowCount; r++) {
-    if (String(valorCelda(ws.getCell(r, 3)) ?? "").trim() === "TRABAJADOR") cabeceras.push(r);
+  // Cabecera de un mes: la fila "TRABAJADOR" cuya primera columna de datos es el día 1.
+  for (let r = 1; r <= ws.rowCount; r++) {
+    if (String(valorCelda(ws.getCell(r, 3)) ?? "").trim() === "TRABAJADOR" && valorCelda(ws.getCell(r, 5)) === 1) {
+      cabeceras.push(r);
+    }
   }
 
   const sabados = [];
   const ignorados = new Set();
   const encontrados = new Set();
 
+  let previo = null;
   for (const h of cabeceras) {
-    const titulo = String(valorCelda(ws.getCell(h - 1, 5)) ?? "").trim().split(/\s+/);
-    if (titulo.length !== 2 || !MESES.includes(titulo[0].toUpperCase())) continue;
-    const mes = MESES.indexOf(titulo[0].toUpperCase()) + 1;
-    const anio = Number(titulo[1]);
+    // Cada bloque trae su título ("ENERO 2027") encima; si falta, es el mes siguiente al bloque anterior
+    // (o el primero del informe).
+    let ym = mesDeTitulo(valorCelda(ws.getCell(h - 1, 5)));
+    if (!ym) {
+      ym = previo
+        ? { mes: previo.mes === 12 ? 1 : previo.mes + 1, anio: previo.mes === 12 ? previo.anio + 1 : previo.anio }
+        : mesInicioInforme(ws);
+    }
+    if (!ym) continue;
+    previo = ym;
+    const { mes, anio } = ym;
 
     const columnas = [];
     for (let c = 5; c <= 35; c++) {

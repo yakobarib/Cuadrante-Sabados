@@ -2,6 +2,16 @@
 
 Todas las novedades notables de este proyecto se documentan aquí.
 
+## [1.8.2] - 2026-12-16
+### Arreglado
+- La importación de Excel (web y script) también lee el informe cuando el primer mes llega sin título ni tabla
+  resumen encima (formato nuevo del sistema de horarios): deduce el mes de la cabecera «Informe calendario de
+  DICIEMBRE de 2026 a ENERO de 2027».
+### Cambiado
+- El aviso por email ignora los sábados que ya han pasado.
+### Datos
+- Enero 2027 actualizado con el último informe de vacaciones: Pep Ribas ya no falta el 2 y Adrián falta el 23.
+
 ## [1.8.1] - 2026-11-18
 ### Cambiado
 - El mensaje «✅ Guardado…» desaparece solo a los pocos segundos (antes se quedaba en pantalla).

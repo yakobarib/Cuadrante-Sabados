@@ -109,6 +109,9 @@ function generarHtml(bloquesPorMes) {
   </div>`;
 }
 
+// Fecha de hoy (AAAA-MM-DD) en horario de Madrid, que es la que importa para los sábados.
+const HOY = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Madrid" }).format(new Date());
+
 async function main() {
   const { grupos, adicionales } = await cargarGrupos();
   const ficheros = await ficherosAComprobar();
@@ -127,7 +130,8 @@ async function main() {
     }
 
     const resultados = calcularMes(datos, grupos, adicionales);
-    const conIncidencia = resultados.filter((r) => r.resultado.estado === "incidencia");
+    // Los sábados que ya han pasado no se avisan por email.
+    const conIncidencia = resultados.filter((r) => r.resultado.estado === "incidencia" && r.fecha >= HOY);
 
     console.log(`\n${datos.mes || path.basename(fichero)}:`);
     for (const r of resultados) {

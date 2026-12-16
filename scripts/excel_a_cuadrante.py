@@ -13,6 +13,7 @@ Requiere: pip install openpyxl
 """
 import datetime
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -78,14 +79,27 @@ def main():
     miembros = {g: set(v["telefonos"]) | set(v["mostrador"]) for g, v in grupos.items()}
 
     ws = openpyxl.load_workbook(args[0], data_only=True).worksheets[0]
-    cabeceras = [r for r in range(8, ws.max_row + 1) if ws.cell(r, 3).value == "TRABAJADOR"]
+    # Cabecera de un mes: la fila "TRABAJADOR" cuya primera columna de datos es el día 1.
+    cabeceras = [r for r in range(1, ws.max_row + 1)
+                 if ws.cell(r, 3).value == "TRABAJADOR" and ws.cell(r, 5).value == 1]
+    inicio = None
+    m = re.search(r"\bde\s+([A-ZÁÉÍÓÚÑ]+)\s+de\s+(\d{4})\s+a\s", str(ws.cell(2, 1).value or ""), re.I)
+    if m and m.group(1).upper() in MESES:
+        inicio = (MESES.index(m.group(1).upper()) + 1, int(m.group(2)))
+    previo = None
 
     sabados = []  # (fecha, {nombre: (tipo, solicitado)})
     for h in cabeceras:
         titulo = str(ws.cell(h - 1, 5).value or "").split()
-        if len(titulo) != 2 or titulo[0] not in MESES:
+        if len(titulo) == 2 and titulo[0].upper() in MESES and titulo[1].isdigit():
+            mes, anio = MESES.index(titulo[0].upper()) + 1, int(titulo[1])
+        elif previo:  # sin título: es el mes siguiente al bloque anterior
+            mes, anio = (1, previo[1] + 1) if previo[0] == 12 else (previo[0] + 1, previo[1])
+        elif inicio:  # primer bloque sin título: mes de inicio del informe
+            mes, anio = inicio
+        else:
             continue
-        mes, anio = MESES.index(titulo[0]) + 1, int(titulo[1])
+        previo = (mes, anio)
         columnas = {}
         for c in range(5, 36):
             dia = ws.cell(h, c).value
