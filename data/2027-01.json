@@ -5,7 +5,9 @@
       "fecha": "2027-01-02",
       "grupo": 2,
       "festivo": false,
-      "ausentes": [],
+      "ausentes": [
+        "Toni Bonet"
+      ],
       "sustituciones": []
     },
     {
@@ -16,14 +18,21 @@
         "Toni Prats",
         "Pep Ribas"
       ],
-      "sustituciones": []
+      "sustituciones": [
+        {
+          "sustituto": "Toni Bonet",
+          "sustituido": "Pep Ribas",
+          "rol": "mostrador"
+        }
+      ]
     },
     {
       "fecha": "2027-01-16",
       "grupo": 2,
       "festivo": false,
       "ausentes": [
-        "Pepe Ros"
+        "Pepe Ros",
+        "Toni Bonet"
       ],
       "sustituciones": []
     },
@@ -35,13 +44,21 @@
         "Toni Prats",
         "Adrián"
       ],
-      "sustituciones": []
+      "sustituciones": [
+        {
+          "sustituto": "Toni Bonet",
+          "sustituido": "Adrián",
+          "rol": "mostrador"
+        }
+      ]
     },
     {
       "fecha": "2027-01-30",
       "grupo": 2,
       "festivo": false,
-      "ausentes": [],
+      "ausentes": [
+        "Toni Bonet"
+      ],
       "sustituciones": []
     }
   ]
