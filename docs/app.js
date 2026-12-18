@@ -286,7 +286,7 @@ function renderListaEditable(titulo, personas, { onAñadir, onQuitar, onRenombra
   personas.forEach((persona) => {
     const chip = document.createElement("span");
     chip.className = "chip-editable";
-    chip.innerHTML = `${persona} <button type="button" class="btn-renombrar" aria-label="Renombrar" title="Renombrar">✏️</button><button type="button" aria-label="Quitar" title="Quitar">✕</button>`;
+    chip.innerHTML = `${persona} <button type="button" class="btn-renombrar" aria-label="Renombrar" title="Renombrar"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><button type="button" aria-label="Quitar" title="Quitar">✕</button>`;
     const [btnRenombrar, btnQuitar] = chip.querySelectorAll("button");
     btnRenombrar.addEventListener("click", () => {
       const nuevo = prompt(`Nuevo nombre para "${persona}":`, persona);
@@ -543,10 +543,10 @@ function formatearFechaCorta(fechaIso) {
 // ---------- Render ----------
 
 const ETIQUETAS_ESTADO = {
-  ok: "✅ OK",
-  minimo: "🟡 MÍNIMO",
-  incidencia: "🔴 INCIDENCIA",
-  festivo: "⬜ FESTIVO",
+  ok: "OK",
+  minimo: "MÍNIMO",
+  incidencia: "INCIDENCIA",
+  festivo: "FESTIVO",
 };
 
 function render() {
@@ -666,10 +666,10 @@ function renderTarjeta(sabado) {
   const columnas = document.createElement("div");
   columnas.className = "columnas-roles";
   columnas.appendChild(
-    renderColumnaPersonas("☎ Teléfonos", g.telefonos, sabado, { extras: extrasTelefonos })
+    renderColumnaPersonas("Teléfonos", g.telefonos, sabado, { extras: extrasTelefonos })
   );
   columnas.appendChild(
-    renderColumnaPersonas("🧾 Mostrador", g.mostrador, sabado, {
+    renderColumnaPersonas("Mostrador", g.mostrador, sabado, {
       extras: extrasMostrador,
       excluir: excluirDeMostrador,
     })
@@ -758,7 +758,7 @@ function renderBloqueSustituciones(sabado, g) {
     const linea = document.createElement("div");
     linea.className = "linea-sustitucion";
     const texto = document.createElement("span");
-    texto.textContent = `🔄 ${s.sustituto} sustituye a ${s.sustituido} (${ETIQUETA_ROL[s.rol] || s.rol})`;
+    texto.textContent = `${s.sustituto} sustituye a ${s.sustituido} (${ETIQUETA_ROL[s.rol] || s.rol})`;
     const btnQuitar = document.createElement("button");
     btnQuitar.type = "button";
     btnQuitar.className = "btn-quitar-sustitucion";
