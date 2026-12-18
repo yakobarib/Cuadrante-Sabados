@@ -2,6 +2,10 @@
 
 Todas las novedades notables de este proyecto se documentan aquí.
 
+## [1.8.4] - 2026-12-18
+### Cambiado
+- La etiqueta FESTIVO (y el borde de su tarjeta) ahora es azul intenso, en tema claro y oscuro.
+
 ## [1.8.3] - 2026-12-18
 ### Cambiado
 - Todas las tarjetas de sábado miden lo mismo (la altura de la más alta): las cortas se alargan en vez de que las

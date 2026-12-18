@@ -335,7 +335,7 @@ button { font: inherit; cursor: pointer; }
 .tarjeta.estado-ok { border-left-color: var(--ok-text); }
 .tarjeta.estado-minimo { border-left-color: var(--minimo-text); }
 .tarjeta.estado-incidencia { border-left-color: var(--incidencia-text); }
-.tarjeta.estado-festivo { border-left-color: var(--festivo-text); }
+.tarjeta.estado-festivo { border-left-color: #1f5fd6; }
 
 .tarjeta-cabecera {
   display: flex;
@@ -357,7 +357,8 @@ button { font: inherit; cursor: pointer; }
 .pill-ok { background: var(--ok-bg); color: var(--ok-text); }
 .pill-minimo { background: var(--minimo-bg); color: var(--minimo-text); }
 .pill-incidencia { background: var(--incidencia-bg); color: var(--incidencia-text); }
-.pill-festivo { background: var(--festivo-bg); color: var(--festivo-text); }
+/* Festivo: azul intenso y llamativo (igual en tema claro y oscuro) */
+.pill-festivo { background: #1f5fd6; color: #fff; }
 
 .pill-minimo, .pill-incidencia {
   animation: parpadeo-pill 1s ease-in-out infinite;
