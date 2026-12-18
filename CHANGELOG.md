@@ -2,6 +2,11 @@
 
 Todas las novedades notables de este proyecto se documentan aquí.
 
+## [1.8.5] - 2026-12-18
+### Cambiado
+- El botón «Festivo» de la tarjeta, cuando está activo, también es azul intenso. En un sábado festivo, el resto
+  de textos (botones de Grupo y nota) se ven velados.
+
 ## [1.8.4] - 2026-12-18
 ### Cambiado
 - La etiqueta FESTIVO (y el borde de su tarjeta) ahora es azul intenso, en tema claro y oscuro.

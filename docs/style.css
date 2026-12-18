@@ -393,6 +393,12 @@ button { font: inherit; cursor: pointer; }
   font-weight: 700;
 }
 
+.toggle-festivo.activo { background: #1f5fd6; border-color: #1f5fd6; color: #fff; }
+/* Sábado festivo: el resto de textos de la tarjeta quedan velados */
+.tarjeta.estado-festivo .tarjeta-controles .toggle:not(.toggle-festivo),
+.tarjeta.estado-festivo .nota-festivo { opacity: 0.55; }
+.tarjeta.estado-festivo .tarjeta-controles .toggle:not(.toggle-festivo):hover { opacity: 1; }
+
 .nota-festivo {
   color: var(--muted);
   font-style: italic;

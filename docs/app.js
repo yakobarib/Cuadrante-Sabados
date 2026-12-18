@@ -596,7 +596,7 @@ function renderTarjeta(sabado) {
 
   const btnFestivo = document.createElement("button");
   btnFestivo.type = "button";
-  btnFestivo.className = "toggle" + (sabado.festivo ? " activo" : "");
+  btnFestivo.className = "toggle toggle-festivo" + (sabado.festivo ? " activo" : "");
   btnFestivo.textContent = "Festivo";
   btnFestivo.addEventListener("click", () => {
     sabado.festivo = !sabado.festivo;
