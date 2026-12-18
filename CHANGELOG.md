@@ -2,6 +2,14 @@
 
 Todas las novedades notables de este proyecto se documentan aquí.
 
+## [1.8.3] - 2026-12-18
+### Cambiado
+- Todas las tarjetas de sábado miden lo mismo (la altura de la más alta): las cortas se alargan en vez de que las
+  altas se recorten. «Detalles» y «+ Sustitución Manual» quedan siempre alineados abajo.
+### Arreglado
+- En el encabezado, el título volvía a quedar centrado junto a los botones en vez de a la izquierda; ahora el
+  título va a la izquierda y los botones a la derecha, como en el resto de apps.
+
 ## [1.8.2] - 2026-12-16
 ### Arreglado
 - La importación de Excel (web y script) también lee el informe cuando el primer mes llega sin título ni tabla
