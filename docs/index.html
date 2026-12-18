@@ -12,7 +12,7 @@
 <body>
 <div class="app-shell">
 <aside class="sidebar">
-  <div class="sidebar-brand"><svg class="brand-logo" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <div class="sidebar-brand"><svg class="brand-logo" viewBox="230 120 1332 840" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path class="ad-logo-letters" d="M790.2,901.5L770.4,847c-55.7,66.3-139.2,108.4-232.5,108.4c-167.7,0-303.7-135.9-303.7-303.6c0-167.7,135.9-303.7,303.7-303.7c131.9,0,244.1,84.1,286,201.6l128,351.7H790.2z M537.8,803.7c83.9,0,151.8-68,151.8-151.8c0-83.8-68-151.8-151.8-151.8C454,500,386,568,386,651.8C386,735.7,454,803.7,537.8,803.7z"/>
       <path class="ad-logo-letters" d="M1231.2,275.6l-417.5,0.1L758,124.3l418.1-0.3L1231.2,275.6z M1558.2,547.1c-2.1-5.8-4.3-11.4-6.7-17l-149.5-405.8h-161.3l83.1,225.7c-16.8-2.9-34-4.4-51.6-4.4c-167.7,0-303.7,135.9-303.7,303.7c0,167.7,135.9,303.6,303.7,303.6c93.3,0,176.8-42.2,232.5-108.4l19.8,54.5l161.7,0L1558.2,547.1z M1120.3,649.2c0-83.8,68-151.8,151.8-151.8c83.9,0,151.8,68,151.8,151.8c0,83.9-68,151.8-151.8,151.8C1188.3,801,1120.3,733.1,1120.3,649.2z"/>
       <ellipse transform="matrix(0.9736 -0.2284 0.2284 0.9736 -134.9149 140.0963)" fill="#E63312" cx="537.8" cy="652.9" rx="151.8" ry="151.8"/>
@@ -47,25 +47,20 @@
 </aside>
 <div class="app-main">
   <header class="app-header">
-    <div><h2 id="screenTitle">Cuadrante Sábados</h2><p class="subtitle">Marca quién falta y la web calcula sola quién cubre Teléfonos y Mostrador.</p></div>
-    <div class="barra-iconos">
+    <h2 id="screenTitle">Cuadrante Sábados</h2>
+    <div class="barra-iconos header-right">
       <div class="grupo-guardar">
-        <button id="btn-guardar" type="button" class="btn-guardar-icono" title="Guardar cambios"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg> Guardar cambios</button>
+        <button id="btn-guardar" type="button" class="btn-guardar-icono icon-btn has-text" title="Guardar cambios"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg><span>Guardar cambios</span></button>
         <span id="estado-guardado" class="estado-flotante"></span>
       </div>
-      <button id="btn-tema" type="button" class="btn-icono" title="Cambiar entre modo claro y oscuro" aria-label="Cambiar entre modo claro y oscuro"></button>
-      <button id="btn-ayuda" type="button" class="btn-icono" title="Ayuda" aria-label="Ayuda">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.82 1c0 2-3 2-3 4"></path><line x1="12" y1="17" x2="12" y2="17.01"></line></svg>
-      </button>
-      <button id="btn-ajustes" type="button" class="btn-icono" title="Ajustes" aria-label="Ajustes">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-      </button>
-      <button id="btn-login" type="button" class="btn-icono" title="Iniciar sesión" aria-label="Iniciar sesión">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-      </button>
+      <button id="btn-ayuda" type="button" class="icon-btn" title="Ayuda" aria-label="Ayuda"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 .8c0 1.7-2.5 2.5-2.5 4.2"/><circle cx="12" cy="17.5" r=".8" fill="currentColor" stroke="none"/></svg></button>
+      <button id="btn-ajustes" type="button" class="icon-btn" title="Ajustes" aria-label="Ajustes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+      <button id="btn-tema" type="button" class="icon-btn" title="Cambiar entre modo claro y oscuro" aria-label="Cambiar entre modo claro y oscuro"></button>
+      <button id="btn-login" type="button" class="icon-btn" title="Iniciar sesión" aria-label="Iniciar sesión"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></button>
     </div>
   </header>
   <main>
+    <p class="subtitle">Marca quién falta y la web calcula sola quién cubre Teléfonos y Mostrador.</p>
     <section id="lista-sabados" class="lista-sabados"></section>
   </main>
 </div>
