@@ -938,7 +938,7 @@ textarea {
   --accent: #E20613; --accent-text: #fff; --accent-dim: rgba(226,6,19,.08);
   --ok-bg: rgba(46,125,50,.12); --ok-text: #2e7d32; --minimo-bg: rgba(180,83,9,.12); --minimo-text: #b45309;
   --incidencia-bg: rgba(208,0,20,.1); --incidencia-text: #d00014; --festivo-bg: #e8e8e8; --festivo-text: #4a5568;
-  --shadow-float: 0 4px 16px rgba(15,23,42,.08), 0 1px 3px rgba(15,23,42,.06);
+  --shadow-float: 0 4px 20px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.3);
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
@@ -947,7 +947,7 @@ textarea {
     --accent-dim: rgba(226,6,19,.08);
     --ok-bg: rgba(46,125,50,.12); --ok-text: #2e7d32; --minimo-bg: rgba(180,83,9,.12); --minimo-text: #b45309;
     --incidencia-bg: rgba(208,0,20,.1); --incidencia-text: #d00014; --festivo-bg: #e8e8e8; --festivo-text: #4a5568;
-    --shadow-float: 0 4px 16px rgba(15,23,42,.08), 0 1px 3px rgba(15,23,42,.06);
+    --shadow-float: 0 4px 20px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.3);
   }
 }
 body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 13px; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; height: 100vh; overflow: hidden; }
